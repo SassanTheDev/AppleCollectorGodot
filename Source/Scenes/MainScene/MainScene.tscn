@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdoe7nlmck48y"]
+
+[ext_resource type="Script" uid="uid://7uu67uf84cqc" path="res://Source/Scenes/MainScene/MainScene.gd" id="1_vhuag"]
+[ext_resource type="PackedScene" uid="uid://blglufa4aceig" path="res://Source/Items/Food/Food.tscn" id="2_3eu4s"]
+
+[node name="MainScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vhuag")
+
+[node name="t_background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0.471696, 0.374293, 1)
+
+[node name="score" type="Node" parent="."]
+
+[node name="t_score_background" type="ColorRect" parent="score"]
+z_index = 2
+offset_right = 276.0
+offset_bottom = 192.0
+color = Color(0.956863, 0.470588, 0, 0.513726)
+
+[node name="l_score" type="Label" parent="score"]
+z_index = 2
+offset_right = 276.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 140
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="timer" type="Timer" parent="."]
+wait_time = 0.6
+autostart = true
+
+[node name="Food" parent="." instance=ExtResource("2_3eu4s")]
+
+[connection signal="timeout" from="timer" to="." method="onTimerTimeout"]
+[connection signal="player_entered_food" from="Food" to="." method="onPlayerEnteredFood"]

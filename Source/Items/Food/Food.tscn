@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://blglufa4aceig"]
+
+[ext_resource type="Script" uid="uid://by6g73ajidv7b" path="res://Source/Items/Food/Food.gd" id="1_8oprr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tni7p"]
+size = Vector2(40, 40)
+
+[node name="Food" type="Area2D"]
+script = ExtResource("1_8oprr")
+
+[node name="texture" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.846641, 0, 0.237949, 1)
+
+[node name="collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tni7p")
+
+[connection signal="area_entered" from="." to="." method="onArea2DEntered"]

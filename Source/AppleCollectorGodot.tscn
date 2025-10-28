@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://brn34080eufjx"]
+
+[ext_resource type="Script" uid="uid://c6gyeg2eajugl" path="res://Source/AppleCollectorGodot.gd" id="1_omq82"]
+[ext_resource type="PackedScene" uid="uid://bdoe7nlmck48y" path="res://Source/Scenes/MainScene/MainScene.tscn" id="2_b5d6h"]
+[ext_resource type="PackedScene" uid="uid://cw45xwdnvrlsn" path="res://Source/Characters/Player/Player.tscn" id="3_spdhf"]
+
+[node name="AppleCollectorGodot" type="Node"]
+script = ExtResource("1_omq82")
+
+[node name="scenes" type="Node" parent="."]
+
+[node name="MainScene" parent="scenes" instance=ExtResource("2_b5d6h")]
+
+[node name="Player" parent="." instance=ExtResource("3_spdhf")]
+position = Vector2(875, 380)
